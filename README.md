@@ -38,6 +38,7 @@ npx skills@latest add /path/to/vibeskills
 | `kedata-contracts` | product | Draft API_CONTRACTS.md + DATA_CATALOG.md + ENVIRONMENT_VARIABLES.md from the approved plan — contract-first for split FE/BE |
 | `kedata-test-plan` | product | Turn PRD acceptance criteria + edge cases + contracts into a traceable TEST_PLAN.md (cases, fixtures, environments, exit criteria) |
 | `kedata-qa-automation` | engineering | Run TEST_PLAN.md cases in a real browser with Playwright, against a URL the user provides or a running local environment. No test plan: stops and asks for `kedata-test-plan` |
+| `kedata-test-database` | engineering | Integration tests reuse the existing dev database — no new databases or collections, mark test data, delete only that data, local container for empty-schema tests |
 | `kedata-track` | engineering | Publish `IMPLEMENTATION_PLAN.md` tasks as GitHub/GitLab issues — milestones, blocking links, ACs — so state lives in the tracker, not a markdown file |
 | `kedata-deploy` | engineering | Turn the plan's platform decision (§3) into real deploy artifacts + DEPLOYMENT.md — Dockerfile, a two-file compose set (full stack vs service-only, env-configurable ports), Cloud Run, secrets, migrations, rollout/rollback; CI is recorded, never authored as a workflow |
 | `kedata-change` | engineering | Change control: classify a scope/spec change and cascade the edits through PRD → brief → plan → contracts → test plan with version bumps |
@@ -145,6 +146,7 @@ For a new feature, run skills in order:
 10.5 `/kedata-changelog` — after merge (and at release), record what shipped in `CHANGELOG.md` from the merged PRs/commits/issues
 
 **Anytime:** `/kedata-writing` — prose a client or a reviewer will read: tender proposals, reports, documentation, READMEs, emails, and ID↔EN translation. It reads the approved artifacts as facts, keeps an evidence ledger, and measures the draft before delivery.
+**Anytime:** `/kedata-test-database` — begitu sebuah test (atau job CI) hendak menyentuh database: pakai DB dev yang sudah ada, tandai dan hapus data test saja, dan pakai container lokal untuk test yang butuh skema kosong — jangan pernah membuat database/koleksi baru di cluster bersama.
 **Anytime:** `/kedata-change` — when requirements move, cascade the change through the artifacts (PRD → brief → plan → contracts → test plan) before work resumes.
 **Anytime:** `/kedata-audit` — proactively scan the whole repo and file prioritized, deduplicated issues to the tracker (bugs, security, tech debt, test gaps).
 **Anytime:** `/kedata-ponytail` — lean mode for the session (lite/full/ultra). `/kedata-ponytail-review` and `/kedata-ponytail-audit` are the lean lens beside `kedata-review` and `kedata-audit`; `/kedata-ponytail-debt` lists deferred shortcuts. Lean never overrides an approved artifact.

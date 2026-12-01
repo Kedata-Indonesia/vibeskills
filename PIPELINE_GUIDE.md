@@ -416,6 +416,15 @@ flowchart TD
 - **Output:** the document in `docs/`, an evidence ledger with `verified` / `assumption` / `open` status per claim, and a passing `scripts/prose-check.mjs` run (sentence and paragraph caps, banned phrases, unresolved assumptions).
 - **Rule:** it never invents a number, citation, or certification. A claim without a source becomes a question or an `[ASSUMPTION]` marker, and scope changes still go through `kedata-change`.
 
+### Cross-cutting — Test Database `[X]` *(test reuse the dev database)*
+
+**`/kedata-test-database`** — *tests add data, they do not create databases*
+
+- **When:** menulis atau mengubah test integrasi, test harness/fixture, atau job CI yang menyentuh MongoDB/Postgres.
+- **Input:** URI database dev lewat env (`MONGODB_URI_TEST`), daftar koleksi yang dipakai test, dan jumlah koleksi cluster saat ini.
+- **Output:** test yang memakai satu database dev yang sudah ada, penanda data test (`testRun`), cleanup berfilter, dan bukti jumlah koleksi cluster tidak bertambah.
+- **Rule:** dilarang `dropDatabase`, `createCollection`, migrasi di dalam test, dan `DeleteMany({})` tanpa filter pada database bersama. Test yang butuh skema kosong (migrasi/rollback) memakai container lokal lewat env terpisah yang menolak host produksi. Batas Atlas M0 adalah 500 koleksi per cluster — melewatinya memblokir penulisan koleksi baru untuk **semua** project di cluster itu.
+
 ---
 
 ## 4. Full Linear View (the "golden path")
@@ -441,6 +450,7 @@ flowchart TD
         AUD["<b>[X]</b> kedata-audit — repo-wide discovery → issues"]
         PONY["<b>[X]</b> kedata-ponytail* — lean discipline + lean lens"]
         WRT["<b>[X]</b> kedata-writing — proposals, reports, docs"]
+        TDB["<b>[X]</b> kedata-test-database — test reuse dev DB"]
     end
 ```
 
@@ -477,6 +487,7 @@ flowchart TD
 | — | `kedata-ponytail-gain` | `[X]` | `/kedata-ponytail-gain` | — | benchmark scoreboard (display only) |
 | — | `kedata-ponytail-help` | `[X]` | `/kedata-ponytail-help` | — | reference card |
 | — | `kedata-writing` | `[X]` | `/kedata-writing` | artifacts + reader/decision frame + evidence inventory | the document + evidence ledger + prose-check report |
+| — | `kedata-test-database` | `[X]` | `/kedata-test-database` | test integrasi / harness / job CI yang menyentuh DB | aturan DB test (tanpa database/koleksi baru) + jumlah koleksi sebelum/sesudah |
 
 \* `kedata-reverse` is mandatory **only when** you enter a brownfield repo with missing artifacts; otherwise it is skipped entirely.
 
