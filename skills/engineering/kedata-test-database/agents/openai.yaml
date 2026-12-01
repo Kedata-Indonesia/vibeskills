@@ -1,0 +1,3 @@
+interface:
+  display_name: "Kedata Test Database"
+  short_description: "Integration tests reuse the existing dev database: no new databases or collections, mark test data, delete only that data, use a local container for empty-schema tests."
